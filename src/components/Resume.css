@@ -1,0 +1,142 @@
+.resume-container {
+  display: flex;
+  gap: 64px;
+  padding: 80px;
+  align-items: center;
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  box-shadow: var(--shadow-md);
+}
+
+.resume-preview {
+  flex: 1;
+  background: #fdfdfd;
+  height: 420px;
+  border-radius: 2px;
+  padding: 40px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+.preview-header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.preview-info h3 {
+  color: #1a1a1a;
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.preview-info p {
+  color: #666;
+  font-size: 0.75rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.preview-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.preview-line {
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 1px;
+}
+
+.preview-line.short { width: 60%; }
+
+.preview-grid {
+  display: flex;
+  gap: 16px;
+}
+
+.preview-box {
+  flex: 1;
+  height: 64px;
+  background: #f8f8f8;
+  border-radius: 1px;
+}
+
+.resume-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(22, 22, 22, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: var(--transition);
+  border-radius: 2px;
+}
+
+.resume-cta {
+  flex: 1.2;
+}
+
+.resume-cta h3 {
+  font-size: 2.2rem;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.resume-cta p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.resume-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.res-tag {
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  border-radius: 2px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 900px) {
+  .resume-container {
+    flex-direction: column;
+    padding: 40px 24px;
+    gap: 40px;
+  }
+  
+  .resume-preview {
+    width: 100%;
+    height: 320px;
+  }
+
+  .resume-cta h3 {
+    font-size: 1.8rem;
+  }
+}

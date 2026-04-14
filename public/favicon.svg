@@ -1,0 +1,7 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="skewX(-15) translate(10, 5)">
+    <path d="M 0 54 L 0 10 Q 0 0 10 0 L 20 0 L 20 30 L 40 0 L 50 0 L 50 54 L 38 54 L 38 20 L 12 54 Z" fill="#FFFFFF"/>
+    <path d="M 55 54 L 55 10 Q 55 0 65 0 L 95 0 L 95 14 L 70 14 L 70 24 L 88 24 L 88 38 L 70 38 L 70 54 Z" fill="#FFFFFF"/>
+  </g>
+  <circle cx="56" cy="12" r="6" fill="#ffb703" />
+</svg>

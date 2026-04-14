@@ -1,0 +1,55 @@
+.custom-nf-logo {
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.custom-nf-logo:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.nf-letters {
+  font-family: 'Arial Black', Impact, 'Segoe UI Black', sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  display: flex;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: -3px; 
+  text-transform: uppercase;
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.6));
+}
+
+.nf-n {
+  margin-right: -4px; 
+}
+
+.nf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ffb703; 
+  margin-left: 3px;
+  margin-top: 5px;
+  box-shadow: 0 0 12px rgba(255, 183, 3, 0.7);
+  animation: pulse-logo-dot 2s infinite ease-in-out;
+}
+
+@keyframes pulse-logo-dot {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 12px rgba(255, 183, 3, 0.7);
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 16px rgba(255, 183, 3, 1);
+  }
+}
+
+@media (max-width: 768px) {
+  .custom-nf-logo {
+    transform: scale(0.8) !important;
+  }
+}

@@ -1,0 +1,207 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding-top: 100px;
+  overflow: hidden;
+  --mouse-x: 0.5;
+  --mouse-y: 0.5;
+}
+
+/* 1. Subtle Background Film Grain */
+.grain-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.012;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* 2. Soft Interaction (Replaces strong glows) */
+.cursor-glow {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle 600px at calc(var(--mouse-x) * 100%) calc(var(--mouse-y) * 100%), rgba(179, 143, 111, 0.02), transparent 70%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  width: 100%;
+}
+
+.hero-text {
+  flex: 1.5;
+}
+
+.hero-greeting {
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+  font-family: 'Courier New', Courier, monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.hero-name {
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-size: 2.2rem;
+  color: var(--accent-light, #d2b49c);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.hero-tagline {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 580px;
+  margin-bottom: 48px;
+  line-height: 1.7;
+}
+
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  perspective: 2000px;
+}
+
+/* 3. Muted Background Shapes (Reduced to subtle hints) */
+.abstract-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: 0;
+  opacity: 0.04;
+  mix-blend-mode: screen;
+}
+
+.shape-1 {
+  width: 400px; height: 400px;
+  background: var(--accent);
+  top: -10%; right: -5%;
+}
+
+.shape-2 {
+  width: 350px; height: 350px;
+  background: var(--surface);
+  bottom: 0%; left: -10%;
+}
+
+/* 4. Image Wrapper */
+.hero-image-wrapper {
+  position: relative;
+  width: 380px;
+  height: 500px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 10;
+  transform-style: preserve-3d;
+  transform: rotateY(calc((var(--mouse-x) - 0.5) * 4deg)) rotateX(calc((var(--mouse-y) - 0.5) * -4deg));
+  transition: transform 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.hero-glass-frame {
+  position: absolute;
+  bottom: 20px;
+  width: 320px;
+  height: 420px;
+  border-radius: 4px; /* Sharper, more editorial edges */
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  transform: translateZ(0px);
+  z-index: 10;
+}
+
+.hero-image {
+  position: relative;
+  width: 340px;
+  height: auto;
+  max-height: 110%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+  transform: translateZ(30px);
+  transform-origin: bottom center;
+  z-index: 12;
+}
+
+/* Actions and Buttons */
+.hero-actions {
+  display: flex;
+  gap: 24px;
+}
+
+.btn {
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--bg-main);
+  box-shadow: 0 4px 12px rgba(179, 143, 111, 0.1);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-secondary {
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1024px) {
+  .hero-content {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 48px;
+    padding-bottom: 60px;
+  }
+  
+  .hero-tagline {
+    margin: 0 auto 40px;
+  }
+  
+  .hero-actions {
+    justify-content: center;
+  }
+  
+  .hero-image-wrapper {
+    width: 300px;
+    height: 400px;
+    transform: none !important; 
+  }
+}

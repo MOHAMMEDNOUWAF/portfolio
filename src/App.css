@@ -1,0 +1,31 @@
+.App {
+  width: 100%;
+}
+
+main {
+  width: 100%;
+}
+
+/* Global utility for section titles */
+.section-title {
+  margin-bottom: 60px;
+}
+
+/* Base button styles if not already covered */
+.btn {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+/* Fade in animation for sections */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+section {
+  animation: fadeIn 0.8s ease-out forwards;
+}

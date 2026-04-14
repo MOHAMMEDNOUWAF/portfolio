@@ -1,0 +1,54 @@
+.data-science {
+  padding-top: 100px;
+}
+
+.ds-description {
+  max-width: 800px;
+  margin-bottom: 60px;
+}
+
+.ds-description p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.interactive-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.interactive-header {
+  margin-bottom: 20px;
+}
+
+.interactive-header h3 {
+  font-size: 2rem;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.interactive-header p {
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+  margin: 100px 0;
+  width: 100%;
+}
+
+.ds-footer {
+  margin-top: 80px;
+  padding: 20px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.ds-footer p {
+  font-size: 0.95rem;
+  margin: 0;
+}

@@ -1,0 +1,13 @@
+- `[x]` Initialize Vite React project
+- `[x]` Install dependencies (recharts, lucide-react)
+- `[x]` Create core design system in `src/index.css`
+- `[x]` Implement `Navbar` component
+- `[x]` Implement `Hero` section
+- `[x]` Implement `About` section
+- `[x]` Implement `Skills` section
+- `[x]` Implement `Projects` section
+- `[x]` Implement `DataScience` section with interactive charts
+- `[x]` Implement `Resume` section
+- `[x]` Implement `Contact` section
+- `[x]` Verify responsiveness and performance
+- `[x]` Final walkthrough and documentation

@@ -1,0 +1,80 @@
+.data-story-container {
+  display: flex;
+  position: relative;
+  align-items: flex-start;
+  margin-top: 40px;
+}
+
+.story-chart-sticky {
+  position: sticky;
+  top: 120px;
+  width: 60%;
+  height: 500px;
+  padding-right: 40px;
+}
+
+.story-title {
+  margin-bottom: 20px;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+}
+
+.story-text-overlay {
+  width: 40%;
+  padding-bottom: 50vh; /* allows scrolling past the last element */
+}
+
+.story-step {
+  height: 60vh; /* spread them out for good scroll distance */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px;
+  margin-bottom: 20px;
+  opacity: 0.3;
+  transform: scale(0.95);
+  transition: all 0.5s ease;
+  border-left: 4px solid transparent;
+}
+
+.story-step.active {
+  opacity: 1;
+  transform: scale(1);
+  border-left-color: var(--accent);
+}
+
+.story-step h2 {
+  font-size: 3rem;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.story-step p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .data-story-container {
+    flex-direction: column;
+  }
+  
+  .story-chart-sticky {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: 350px;
+    padding-right: 0;
+    margin-bottom: 40px;
+  }
+  
+  .story-text-overlay {
+    width: 100%;
+    padding-bottom: 10vh;
+  }
+  
+  .story-step {
+    height: auto;
+    min-height: 200px;
+  }
+}
